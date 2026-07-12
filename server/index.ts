@@ -51,7 +51,8 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', service: 'COBRA ESPORTS API' });
 });
 
-const port = Number(env.port);
-app.listen(port, () => {
-  console.log(`COBRA ESPORTS API запущен на http://localhost:${port}`);
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`COBRA ESPORTS API запущен на порту ${PORT}`);
 });
